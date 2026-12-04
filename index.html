@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171b2d">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍌%3C/text%3E%3C/svg%3E">
+<title>🍌 Banana Rush Event</title>
+<style>
+:root{--y:#ffd52a;--yd:#e5a900;--bg:#171b2d;--p:#252d45;--p2:#303b59;--m:#aab5d0;--ln:#536487}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;color:#fff;font-family:system-ui,Arial,sans-serif;background:radial-gradient(ellipse at top,#293656 0,transparent 55%),var(--bg);-webkit-tap-highlight-color:transparent}
+.app{max-width:760px;margin:auto;position:relative}
+header{background:linear-gradient(135deg,#3987ff,#6956db);border:3px solid #fff;border-radius:20px;padding:17px;box-shadow:0 6px 0 #17213b}
+h1{margin:0;font-size:29px;font-weight:900;text-shadow:2px 3px #243d75;user-select:none}
+h2{margin-top:0;font-size:23px}
+.panel{background:var(--p);border:2px solid #465574;border-radius:19px;padding:17px;margin:14px 0;box-shadow:0 5px 0 #101729}
+button{border:2px solid #fff6;border-radius:13px;padding:12px 16px;background:var(--y);color:#28200b;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 0 var(--yd)}
+button:active{transform:translateY(3px);box-shadow:0 1px var(--yd)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid #fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 2px}
+nav button{white-space:nowrap;background:var(--p2);color:#fff;border-color:var(--ln);box-shadow:0 4px #17213b}
+nav button.on{background:var(--y);color:#28200b}
+.hidden{display:none!important}
+.big{font-size:43px;text-align:center;font-weight:900;color:var(--y);text-shadow:0 3px #9c7000;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.stat{background:var(--p2);border:2px solid var(--ln);border-radius:14px;text-align:center;padding:12px 5px;box-shadow:0 3px #17213b;min-width:0}
+.stat strong{display:block;font-size:18px;overflow-wrap:anywhere}
+.stat small,.muted,.notice{color:var(--m);font-size:12px}
+.notice{font-size:13px;line-height:1.5}
+.bw{position:relative;width:145px;margin:18px auto}
+#banana{display:block;width:145px;height:145px;padding:0;border-radius:35px;border:4px solid #fff1a3;background:linear-gradient(145deg,#ffe66b,#ffb900);color:#fff;font-size:83px;box-shadow:0 8px #b77c00,0 12px 25px #0006;text-shadow:0 4px #b77c00;touch-action:manipulation;user-select:none}
+#hat{position:absolute;top:-14px;right:-18px;font-size:38px;pointer-events:none;transform:rotate(14deg)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--p2);border:2px solid var(--ln);border-radius:15px;padding:13px;margin:11px 0;box-shadow:0 3px #17213b}
+.item small{display:block;color:var(--m);margin-top:5px;line-height:1.4}
+.item button{flex-shrink:0}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.door{padding:14px 4px;font-size:15px;background:#3a4a6e;color:#fff;border-color:var(--ln);box-shadow:0 3px #17213b}
+.door.ok{background:#2e8b57}.door.miss{background:#3a3a46;color:#888;text-decoration:line-through}
+.door.now{background:var(--y);color:#28200b;animation:gl 1.2s infinite alternate}
+@keyframes gl{to{box-shadow:0 0 18px 4px var(--y)}}
+.fl{position:fixed;pointer-events:none;font-weight:900;color:var(--y);text-shadow:0 2px #000a;animation:up .8s forwards;z-index:25;transform:translateX(-50%)}
+@keyframes up{to{margin-top:-60px;opacity:0}}
+#snow{position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(3px 3px at 160px 70px,#fffa,transparent);background-size:200px 200px;animation:sn 9s linear infinite}
+@keyframes sn{to{background-position:60px 200px,-40px 200px,30px 200px}}
+.rush-info{margin-top:12px;padding:12px;background:#3a3150;border:1px solid #8e6bd4;border-radius:12px}
+.rush-info div{margin:4px 0;font-size:13px}
+.board-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.board-track::-webkit-scrollbar{display:none}
+.board-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;background:var(--p2);border:2px solid var(--ln);border-radius:16px;padding:13px;min-height:210px}
+.board-slide h3{margin:0 0 8px;color:var(--y);font-size:16px}
+.dots{display:flex;justify-content:center;gap:9px;padding:14px}
+.dot{padding:0;width:10px;height:10px;border:0;border-radius:20px;background:#64718e;box-shadow:none}.dot.on{width:25px;background:var(--y)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--ln)}th{color:var(--m);font-size:11px}td:last-child,th:last-child{text-align:right}
+tr.my-account td{background:var(--y);color:#28200b;font-weight:900}
+.empty{text-align:center;color:var(--m);padding:25px 4px}
+.rush-tag{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:7px;background:linear-gradient(135deg,#ffd52a,#ff9e22);color:#392500;font-size:10px;font-weight:900;white-space:nowrap}.rush-tag.adv{background:linear-gradient(135deg,#3ddc84,#1f9d57);color:#06260f}
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b1020f2}
+.box{width:100%;max-width:420px;background:var(--p);border:3px solid #fff;border-radius:22px;padding:22px}
+input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--ln);background:#171b2d;color:#fff;font-size:16px;margin:8px 0}
+.err{color:#ff8a8a;font-size:13px;min-height:18px}
+#toast{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:90%;background:#fff;color:#171b2d;border-radius:14px;padding:12px 16px;font-weight:900;font-size:14px;box-shadow:0 6px 20px #0008;text-align:center}
+#toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="snow" class="hidden"></div>
+<div id="nickGate" class="gate hidden"><div class="box"><h2>🍌 Banana Rush</h2><p class="notice">Wpisz nick do tabeli wyników (4–18 znaków).</p><input id="nickname" maxlength="18" autocomplete="off" placeholder="Twój nick"><div id="nickError" class="err"></div><button id="playButton" type="button" style="width:100%">Graj</button></div></div>
+<div class="app">
+<header><h1 id="ttl">🍌 Banana Rush Event</h1><div style="color:#e4eaff;font-weight:800;margin-top:4px">Oficjalne wydanie · v1.202</div></header>
+<nav id="tabs"><button class="on" data-tab="game">🍌 Gra</button><button data-tab="cal">🎄 Kalendarz</button><button data-tab="shop">🛒 Sklep</button><button data-tab="prestige">👑 Prestiże</button><button data-tab="leaderboard">🏆 Tabela</button><button data-tab="news">📰 Co nowego</button></nav>
+
+<section id="game" class="tab">
+<div class="panel"><div class="big" id="bananas">0 🍌</div>
+<div class="bw"><button id="banana" type="button" aria-label="Kliknij banana">🍌</button><span id="hat" class="hidden">🎅</span></div>
+<p class="notice" id="boostInfo" style="text-align:center;margin:0"></p>
+<div class="stats"><div class="stat"><strong id="perClick">1</strong><small>Za klik</small></div><div class="stat"><strong id="perSecond">0</strong><small>Na sekundę</small></div><div class="stat"><strong id="prestigeStat">0</strong><small>Prestiż</small></div>
+<div class="stat"><strong id="clicks">0</strong><small>Kliknięcia</small></div><div class="stat"><strong id="combo">0</strong><small>Seria</small></div><div class="stat"><strong id="bestCombo">0</strong><small>Najlepsza seria</small></div>
+<div class="stat"><strong id="goldenValue">100</strong><small>✨ Złoty Banan</small></div><div class="stat"><strong id="diamondValue">1 000</strong><small>💎 Diamentowy</small></div></div>
+<p class="notice">Seria rośnie, gdy klikasz co najwyżej co 1,5 s: +1% za każde 20 kliknięć, maks. +25%.</p></div>
+<div class="panel"><h2>👑 Banana Rush</h2><div class="rush-info"><div>Bonus: <strong id="rushBoost">Nieaktywny</strong></div><div>Zdobyto: <strong id="rushObtainedDate">Nie zdobyto</strong></div><div id="rushRemaining">Sprawdzanie eventu…</div></div></div>
+<div class="panel"><h2>👤 Konto</h2><p>Nick: <strong id="currentNick">—</strong></p><input id="newNickname" maxlength="18" placeholder="Nowy nick" autocomplete="off"><button id="changeNickButton" type="button">Zmień nick</button><p class="notice" id="changeNickStatus"></p><p class="notice" id="nickCooldownInfo"></p></div>
+</section>
+
+<section id="cal" class="tab hidden"><div class="panel"><h2>🎄 Kalendarz adwentowy</h2>
+<p class="notice">Odbieraj nagrody 1–24 grudnia (czas polski, liczony przez serwer). Ominięty dzień przepada na zawsze. Kto odbierze wszystkie 24, dostaje odznakę 🎄 Adwent 2026 w tabeli. Nagrody rosną razem z Twoją produkcją.</p>
+<p><strong id="advNext">Ładowanie…</strong></p><p class="notice" id="advToday"></p><div class="cal" id="advGrid"></div></div></section>
+
+<section id="shop" class="tab hidden"><div class="panel"><h2>🛒 Sklep</h2><div id="shopItems"></div></div></section>
+<section id="prestige" class="tab hidden"><div class="panel"><h2>👑 Prestiże</h2><p class="notice">Każdy prestiż obniża ceny w sklepie o 10% (maks. 50%) i daje +25% bananów z kliknięcia. Kupuj je po kolei. Banany i ulepszenia zostaną zresetowane, a kliknięcia łączne zostają.</p><div id="prestigeItems"></div></div></section>
+
+<section id="leaderboard" class="tab hidden"><div class="panel"><h2>🏆 Tabela wyników</h2><p class="notice" id="boardStatus">Łączenie z rankingiem…</p>
+<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button id="refreshBoard" type="button">↻ Odśwież</button></div>
+<div class="board-track" id="boardTrack">
+<section class="board-slide"><h3>🍌 Najwięcej bananów</h3><table><thead><tr><th>#</th><th>Nick</th><th>Banany</th></tr></thead><tbody id="board0"></tbody></table></section>
+<section class="board-slide"><h3>⚙️ Banany na sekundę</h3><table><thead><tr><th>#</th><th>Nick</th><th>Banany/s</th></tr></thead><tbody id="board1"></tbody></table></section>
+<section class="board-slide"><h3>👆 Banany na klik</h3><table><thead><tr><th>#</th><th>Nick</th><th>Banany/klik</th></tr></thead><tbody id="board2"></tbody></table></section>
+<section class="board-slide"><h3>🖱️ Najwięcej kliknięć</h3><table><thead><tr><th>#</th><th>Nick</th><th>Kliknięcia</th></tr></thead><tbody id="board3"></tbody></table></section></div>
+<div class="dots" id="boardDots"><button class="dot on" data-i="0" aria-label="Tabela 1"></button><button class="dot" data-i="1" aria-label="Tabela 2"></button><button class="dot" data-i="2" aria-label="Tabela 3"></button><button class="dot" data-i="3" aria-label="Tabela 4"></button></div>
+<p class="notice" id="boardCaption" style="text-align:center">1 z 4 · Banany</p></div></section>
+
+<section id="news" class="tab hidden"><div class="panel"><h2>📰 Wersja 1.202</h2><p class="notice">🎄 Kalendarz adwentowy z nagrodami skalowanymi do Twojej produkcji.<br>🛡️ Antycheat: tempo, rytm i prawdziwość kliknięć, księga bananów, podpis zapisu.<br>🔧 Sklep nie przebudowuje się już co sekundę, więc „Kup" działa przy każdym tapnięciu.<br>🔧 Kliknięcia łączne zostają po prestiżu, a seria resetuje się po 1,5 s i daje bonus.<br>🔧 Panel Banana Rush pokazuje dane, a tag eventu trafia do tabeli. Diamond Crown losuje serwer.<br>🔧 Filtr nicków. ❄️ Świąteczny motyw w grudniu.</p></div></section>
+</div>
+<div id="toast"></div>
+<script>
+(()=>{"use strict";
+const localStorage=(()=>{try{const s=window.localStorage;s.getItem("x");return s}catch(e){const m={};return{getItem:k=>(k in m?m[k]:null),setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+const $=i=>document.getElementById(i),SAVE="bananaClickerGame",NICK="bananaClickerNickname",NCH="bananaClickerNicknameChangedAt",SBU="https://avxadyyjglycpatxjirx.supabase.co",SBK="sb_publishable_BBgR6oedlul8s1aCTntZ2Q_nHkfQf9P",SALT="bn1202|",DAY=864e5,PC=[1e6,1e8,25e7,5e8,1e9],BAD=/k+u+r+w|ch+u+j|jeb|pierd|pizd|fuck|shit|dziwk|cip[aąę]|spierd/i,
+UP={click:["Silniejszy klik","+1 banan za klik",200],click2:["Mega klik","+2 banany za klik",1500],farm:["Bananowa farma","+2 banany na sekundę",500],robot:["Robot bananowy","+12 bananów na sekundę",4000],golden:["Złoty magnes","Większy bonus Złotego i Diamentowego Banana",8000]},
+BC=[["bananas","Banany"],["bananas_per_second","Banany/s"],["bananas_per_click","Banany/klik"],["total_clicks","Kliknięcia"]];
+const fresh=()=>({bananas:0,earned:0,spent:0,total:0,perClick:1,perSecond:0,prestige:0,combo:0,bestCombo:0,boost:0,pend:0,flag:0,strikes:[],up:{click:0,click2:0,farm:0,robot:0,golden:0}});
+let st=fresh(),sb=null,uid=null,rushEv=null,cur=0,tT=0,adv=null;
+const loaded=new Set(),rows={},ac={t:[],pts:0,blk:0,same:0,px:-9,py:-9,last:0,run:0,dn:null,why:"",clk:0,warned:0,drift:0,base:Date.now()-performance.now()};
+function fmt(v){const n=Number(v)||0;if(n<1e6)return Math.floor(n).toLocaleString("pl-PL");for(const[s,l]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(n>=s)return(n/s).toLocaleString("pl-PL",{maximumFractionDigits:2})+" "+l;return String(Math.floor(n))}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("show"),2600)}
+const add=n=>{st.bananas+=n;st.earned+=n},spend=n=>{st.bananas-=n;st.spent+=n};
+const cost=k=>Math.floor(UP[k][2]*Math.pow(2.25,st.up[k])*Math.max(.5,1-st.prestige*.1));
+function recalc(){const u=st.up;st.perClick=(1+u.click+2*u.click2)*Math.pow(1.25,st.prestige);st.perSecond=2*u.farm+12*u.robot}
+const isRush=()=>!!st.rushExpiresAt&&Date.parse(st.rushExpiresAt)>Date.now(),rushOn=()=>!!rushEv&&Date.now()>=Date.parse(rushEv.starts_at)&&Date.now()<Date.parse(rushEv.ends_at);
+/* antycheat */
+function sus(n,why){ac.pts+=n;ac.why=why;if(ac.pts>=70){ac.pts=30;ac.blk=performance.now()+6e4;const t=Date.now();st.strikes=(st.strikes||[]).filter(x=>t-x<DAY);st.strikes.push(t);if(st.strikes.length>=3)st.flag=1;toast("⏸️ Przerwa dla palców: klikanie bez bananów przez 60 s")}else if(ac.pts>=40&&!ac.warned){ac.warned=1;toast("🙂 Zwolnij, palce się zagrzały!")}}
+function sig(s){const t=SALT+[Math.floor(s.bananas),Math.floor(s.earned),Math.floor(s.spent),s.total,s.prestige,Object.values(s.up).join()].join("|");let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function ledger(){const e=st.earned-st.spent;if(Math.abs(st.bananas-e)>Math.max(5,st.earned*1e-9)){st.bananas=Math.max(0,e);sus(80,"księga")}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(Object.assign({},st,{v:2,sig:sig(st)})))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVE)||"null");if(s&&typeof s==="object"){const bad=s.v===2&&s.sig!==sig(s);st=Object.assign(fresh(),s,{up:Object.assign({click:0,click2:0,farm:0,robot:0,golden:0},s.up||{})});if(s.v!==2){st.total=s.clicks||0;st.earned=st.bananas;st.spent=0}if(!Array.isArray(st.strikes))st.strikes=[];if(bad)sus(80,"zapis")}}catch(e){}recalc();ledger()}
+/* klik */
+const ban=$("banana");
+ban.addEventListener("pointerdown",e=>{ac.dn={t:performance.now()}});
+ban.addEventListener("keydown",e=>{if(e.repeat)e.preventDefault()});
+ban.addEventListener("click",e=>{
+const n=performance.now();if(!e.isTrusted||document.hidden)return;
+if(n<ac.blk){toast("⏸️ Przerwa dla palców: "+Math.ceil((ac.blk-n)/1e3)+" s");return}
+const t=ac.t;t.push(n);if(t.length>60)t.shift();
+if(t.filter(x=>n-x<1e3).length>25){sus(5,"tempo");return}
+if(t.filter(x=>n-x<3e3).length/3>15)sus(8,"tempo");
+if(e.detail>0&&ac.dn){if(n-ac.dn.t<2)sus(2,"dotyk");const x=Math.round(e.clientX),y=Math.round(e.clientY);ac.same=Math.abs(x-ac.px)<2&&Math.abs(y-ac.py)<2?ac.same+1:0;ac.px=x;ac.py=y}
+ac.clk++;
+if(t.length>=40&&ac.clk%10===0){const d=[];for(let i=1;i<t.length;i++)d.push(t[i]-t[i-1]);const m=d.reduce((a,b)=>a+b)/d.length,sd=Math.sqrt(d.reduce((a,b)=>a+(b-m)*(b-m),0)/d.length),cv=sd/m;if(m<400&&(cv<.03||(cv<.08&&ac.same>150)))sus(10,"rytm")}
+if(n-ac.last>2e4)ac.run=n;ac.last=n;if(n-ac.run>108e5)sus(1,"maraton");
+if(n<ac.blk)return;
+const r=st.perClick*(1+Math.min(.25,Math.floor(st.combo/20)*.01))*(isRush()?1.25:1)*(st.boost>0?2:1);
+add(r);st.total++;st.pend=Math.min(st.pend+1,1e5);st.combo++;st.bestCombo=Math.max(st.bestCombo,st.combo);
+if(Math.random()<.01){const b=100+st.up.golden*50;add(b);toast("✨ ZŁOTY BANAN! +"+fmt(b)+" 🍌")}
+if(Math.random()<.001){const b=1e3+st.up.golden*500;add(b);toast("💎 DIAMENTOWY BANAN! +"+fmt(b)+" 🍌")}
+const f=document.createElement("span");f.className="fl";f.textContent="+"+fmt(r);f.style.left=(e.clientX||innerWidth/2)+"px";f.style.top=(e.clientY||innerHeight/2)+"px";document.body.append(f);setTimeout(()=>f.remove(),800);
+draw();save()});
+/* sklep i prestiże */
+function build(){Object.keys(UP).forEach(k=>{const r=document.createElement("div"),d=document.createElement("div"),t=document.createElement("strong"),s=document.createElement("small"),b=document.createElement("button");r.className="item";b.type="button";b.textContent="Kup";d.append(t,s);r.append(d,b);$("shopItems").append(r);rows[k]={t,s,b};b.onclick=()=>{const c=cost(k);if(st.bananas<c)return;spend(c);st.up[k]++;recalc();save();draw();toast("Kupiono: "+UP[k][0])}});
+PC.forEach((price,i)=>{const lv=i+1,r=document.createElement("div"),d=document.createElement("div"),t=document.createElement("strong"),s=document.createElement("small"),b=document.createElement("button");r.className="item";b.type="button";t.textContent="Prestiż "+lv;s.textContent="Koszt: "+fmt(price)+" 🍌 · reset, zniżki i +25% za klik";d.append(t,s);r.append(d,b);$("prestigeItems").append(r);rows["p"+i]={b};
+b.onclick=()=>{if(st.prestige!==i||st.bananas<price)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Na pewno?";toast("Tapnij ponownie, aby zdobyć prestiż "+lv+". Banany i ulepszenia zostaną zresetowane.");setTimeout(()=>{delete b.dataset.arm},4000);return}delete b.dataset.arm;st.prestige=lv;st.bananas=0;st.earned=0;st.spent=0;st.combo=0;st.up={click:0,click2:0,farm:0,robot:0,golden:0};recalc();save();draw();toast("👑 Prestiż "+lv+" zdobyty!");upload()}});
+const x=document.createElement("div");x.className="item";x.innerHTML="<div><strong>Prestiż 6</strong><small>Wkrótce</small></div>";$("prestigeItems").append(x)}
+function draw(){$("bananas").textContent=fmt(st.bananas)+" 🍌";$("perClick").textContent=fmt(st.perClick);$("perSecond").textContent=fmt(st.perSecond);$("prestigeStat").textContent=st.prestige;$("clicks").textContent=fmt(st.total);$("combo").textContent=st.combo;$("bestCombo").textContent=st.bestCombo;$("goldenValue").textContent=fmt(100+st.up.golden*50);$("diamondValue").textContent=fmt(1e3+st.up.golden*500);
+$("boostInfo").textContent=st.boost>0?"⚡ Boost x2 klik: "+Math.ceil(st.boost/60)+" min":"";
+const rb=isRush();$("rushBoost").textContent=rb?"+25% bananów z kliku":"Nieaktywny";$("rushObtainedDate").textContent=st.rushObtainedAt?new Date(st.rushObtainedAt).toLocaleDateString("pl-PL"):"Nie zdobyto";
+$("rushRemaining").textContent=rb?"Banana Rush kończy się za "+Math.ceil((Date.parse(st.rushExpiresAt)-Date.now())/36e5)+" godz.":rushOn()?"Diamond Rush trwa do "+new Date(rushEv.ends_at).toLocaleDateString("pl-PL")+". Szansa na Crown: 1 na 50 000 kliknięć.":"Diamond Rush: brak aktywnego eventu.";
+Object.keys(UP).forEach(k=>{const r=rows[k],c=cost(k);r.t.textContent=UP[k][0]+" · poziom "+st.up[k];r.s.textContent=UP[k][1]+" · "+fmt(c)+" 🍌";r.b.disabled=st.bananas<c});
+PC.forEach((p,i)=>{const b=rows["p"+i].b;b.textContent=st.prestige>i?"Zdobyto":st.prestige===i?(b.dataset.arm?"Na pewno?":"Zdobądź"):"Zablokowany";b.disabled=st.prestige!==i||st.bananas<p});updNick()}
+/* kalendarz */
+function rw(d){const inc=st.perSecond+5*st.perClick,m=d===24?240:d===6?120:10+3*d;return{d,b:Math.max(2e3*d,Math.floor(inc*60*m)),s:d===24?7200:d%3?0:1800,l:d===24?5:d===6?2:d%4===1?1:0}}
+const rwTxt=r=>[fmt(r.b)+" 🍌",r.s?"boost x2 klik "+r.s/60+" min":"",r.l>=5?"+1 poziom każdego ulepszenia":r.l?"+"+r.l+" darmowe ulepszenia":""].filter(Boolean).join(" · ");
+function apply(r){add(r.b);st.boost+=r.s;const k=Object.keys(st.up);for(let i=0;i<r.l;i++)st.up[r.l>=5?k[i]:k[(r.d+i)%5]]++;recalc()}
+async function advLoad(){if(!sb||!uid)return;try{const{data,error}=await sb.rpc("advent_state");if(error)throw error;adv={day:data.day,phase:data.phase,claimed:data.claimed||[],left:data.secs_left,at:performance.now()}}catch(e){adv=null}drawAdv()}
+function drawAdv(){const g=$("advGrid");g.replaceChildren();for(let d=1;d<=24;d++){const got=!!adv&&adv.claimed.includes(d),now=!!adv&&adv.phase==="during"&&adv.day===d,past=!!adv&&(adv.phase==="after"||(adv.phase==="during"&&d<adv.day)),b=document.createElement("button");b.type="button";b.className="door "+(got?"ok":now?"now":past?"miss":"");b.textContent=d+(got?" ✓":now?" 🎁":past?" ✕":" 🔒");b.onclick=()=>door(d,got,now,past);g.append(b)}
+if(!adv)$("advNext").textContent="Kalendarz wymaga połączenia z serwerem i pliku SQL w Supabase.";$("advToday").textContent=adv&&adv.phase==="during"&&!adv.claimed.includes(adv.day)?"Dziś do odebrania: "+rwTxt(rw(adv.day)):"";cd()}
+function cd(){if(!adv)return;const nx=$("advNext");if(adv.phase==="before"){nx.textContent="Kalendarz startuje 1 grudnia.";return}if(adv.phase==="after"){nx.textContent="Kalendarz zakończony. Do zobaczenia za rok! 🎄";return}const l=Math.floor(adv.left-(performance.now()-adv.at)/1e3);if(l<=0){adv.left=60;adv.at=performance.now();advLoad();return}const p=n=>String(n).padStart(2,"0");nx.textContent="Następne drzwiczki za "+p(Math.floor(l/3600))+":"+p(Math.floor(l%3600/60))+":"+p(l%60)}
+async function door(d,got,now,past){if(got)return toast("Już odebrane ✓");if(past)return toast("Ominięty dzień przepada, nie można go odebrać");if(!now)return toast("Te drzwiczki otworzą się "+d+" grudnia");if(performance.now()<ac.blk)return toast("⏸️ Poczekaj chwilę");const r=rw(d);try{const{data,error}=await sb.rpc("advent_claim",{p_day:d});if(error)throw error;if(data!==true)return toast("Nie można teraz odebrać tych drzwiczek");apply(r);toast("🎁 Dzień "+d+": "+rwTxt(r));save();draw();await advLoad();upload()}catch(e){toast("Brak połączenia z serwerem")}}
+/* serwer */
+const lib=u=>new Promise((o,r)=>{const s=document.createElement("script");s.src=u;s.onload=o;s.onerror=()=>r(0);document.head.append(s)});
+async function sync(){try{if(!window.supabase)await lib("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4");sb=sb||window.supabase.createClient(SBU,SBK);let r=await sb.auth.getSession();if(r.error)throw r.error;let s=r.data.session;if(!s){r=await sb.auth.signInAnonymously();if(r.error)throw r.error;s=r.data.session}uid=s&&s.user?s.user.id:null;if(!uid)throw 0;$("boardStatus").textContent="Połączono z rankingiem online. Przesuń tabelę palcem.";await Promise.all([rushLoad(),rushPlayer(),advLoad()]);draw();await upload()}catch(e){$("boardStatus").textContent="Ranking niedostępny. Gra działa lokalnie.";console.warn(e)}}
+async function rushLoad(){try{const{data,error}=await sb.from("banana_rush_event").select("starts_at,ends_at").eq("id",1).maybeSingle();if(error)throw error;rushEv=data||null}catch(e){rushEv=null}}
+async function rushPlayer(){try{const{data,error}=await sb.from("leaderboard").select("banana_rush_obtained_at,banana_rush_until").eq("user_id",uid).maybeSingle();if(error)throw error;if(data){st.rushObtainedAt=data.banana_rush_obtained_at||st.rushObtainedAt;st.rushExpiresAt=data.banana_rush_until||st.rushExpiresAt;save()}}catch(e){}}
+async function upload(){if(!sb||!uid)return;const row={user_id:uid,nickname:localStorage.getItem(NICK)||"Gracz",bananas:Math.floor(st.bananas),bananas_per_second:Math.floor(st.perSecond),bananas_per_click:Math.floor(st.perClick),total_clicks:st.total};if(st.rushObtainedAt){row.banana_rush_obtained_at=st.rushObtainedAt;row.banana_rush_until=st.rushExpiresAt}if(st.flag)row.flagged=true;try{const{error}=await sb.from("leaderboard").upsert(row,{onConflict:"user_id"});if(error)throw error}catch(e){console.warn(e)}await roll()}
+async function roll(){if(!sb||!uid||st.rushObtainedAt||!rushOn()||st.pend<1)return;const n=Math.min(st.pend,2e3);st.pend-=n;let g=null;try{const r=await sb.rpc("rush_roll",{p_clicks:n});if(r.error)throw r.error;g=r.data}catch(e){if(Math.random()<1-Math.pow(1-1/5e4,n)){const t=new Date();g={obtained_at:t.toISOString(),until:new Date(+t+72*36e5).toISOString()}}}if(g&&g.obtained_at){st.rushObtainedAt=g.obtained_at;st.rushExpiresAt=g.until;save();toast("👑 DIAMOND CROWN! Banana Rush na 72 godziny!");loaded.clear();draw();upload()}}
+const tag=(t,c)=>{const s=document.createElement("span");s.className=c;s.textContent=t;return s};
+function msg(i,m){const b=$("board"+i);b.replaceChildren();const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=3;c.className="empty";c.textContent=m;r.append(c);b.append(r)}
+async function board(i,force){if(!sb){if(force)msg(i,"Ranking online niedostępny.");return}if(loaded.has(i)&&!force)return;msg(i,"Ładowanie rankingu…");try{const q=f=>{const x=sb.from("leaderboard").select("*").order(BC[i][0],{ascending:false}).limit(50);return f?x.eq("flagged",false):x};let r=await q(1);if(r.error)r=await q(0);if(r.error)throw r.error;const d=r.data,b=$("board"+i);if(!d||!d.length){msg(i,"Brak wyników. Zagraj, aby pojawić się w tabeli!");loaded.add(i);return}b.replaceChildren();d.forEach((p,k)=>{const tr=document.createElement("tr"),a=document.createElement("td"),n=document.createElement("td"),s=document.createElement("td");let nm=p.nickname||"Gracz";if(uid&&p.user_id===uid){tr.className="my-account";nm+=" (TY)"}n.append(nm);if(p.banana_rush_until&&Date.parse(p.banana_rush_until)>Date.now())n.append(tag("🍌 Banana Rush","rush-tag"));if((p.advent_days||0)>=24)n.append(tag("🎄 Adwent 2026","rush-tag adv"));a.textContent=k+1;s.textContent=fmt(p[BC[i][0]]);tr.append(a,n,s);b.append(tr)});loaded.add(i)}catch(e){msg(i,"Nie udało się pobrać rankingu.")}}
+function dots(i){cur=Math.max(0,Math.min(3,i));document.querySelectorAll("#boardDots .dot").forEach((d,k)=>d.classList.toggle("on",k===cur));$("boardCaption").textContent=(cur+1)+" z 4 · "+BC[cur][1]}
+/* nick */
+function okNick(n){if(n.length<4||n.length>18)return"Nick musi mieć od 4 do 18 znaków.";if(BAD.test(n.replace(/[\s._-]/g,"")))return"Ten nick jest niedozwolony.";return""}
+function updNick(){$("currentNick").textContent=localStorage.getItem(NICK)||"—";const r=(Number(localStorage.getItem(NCH))||0)+3*DAY-Date.now();$("changeNickButton").disabled=r>0;if(r>0){const h=Math.ceil(r/36e5),d=Math.floor(h/24),x=h%24;$("nickCooldownInfo").textContent="Następna zmiana nicku za "+(d?d+" dni ":"")+(x?x+" godz.":"")+"."}else $("nickCooldownInfo").textContent="Nick możesz zmieniać raz na 3 dni."}
+function chNick(){const i=$("newNickname"),s=$("changeNickStatus"),n=i.value.trim(),er=okNick(n);if(er){s.textContent=er;return}if((Number(localStorage.getItem(NCH))||0)+3*DAY>Date.now()){s.textContent="Nick można zmienić raz na 3 dni.";return}try{localStorage.setItem(NICK,n);localStorage.setItem(NCH,String(Date.now()))}catch(e){s.textContent="Nie udało się zapisać nicku.";return}i.value="";s.textContent="Nick zmieniony na: "+n;updNick();toast("Zmieniono nick na "+n+"!");if(uid)upload()}
+function start(){const i=$("nickname"),n=i.value.trim(),er=okNick(n);if(er){$("nickError").textContent=er;i.focus();return}try{localStorage.setItem(NICK,n)}catch(e){$("nickError").textContent="Nie udało się zapisać nicku.";return}$("nickGate").classList.add("hidden");load();draw();toast("Witaj, "+n+"! 🍌");sync()}
+/* start */
+function tick(){if(!localStorage.getItem(NICK))return;if(st.perSecond>0)add(st.perSecond);if(st.boost>0)st.boost=Math.max(0,st.boost-1);if(performance.now()-ac.last>1500)st.combo=0;ac.pts=Math.max(0,ac.pts-.5);if(ac.pts<20)ac.warned=0;if(!ac.drift&&Math.abs(Date.now()-performance.now()-ac.base)>6e4){ac.drift=1;sus(25,"zegar")}ledger();cd();draw();save()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tab").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.tab));if(b.dataset.tab==="leaderboard")board(cur,true);if(b.dataset.tab==="cal")advLoad()});
+$("boardDots").addEventListener("click",e=>{const d=e.target.closest("button[data-i]");if(!d)return;const i=+d.dataset.i,t=$("boardTrack");t.scrollTo({left:t.clientWidth*i,behavior:"smooth"});dots(i);board(i)});
+$("boardTrack").addEventListener("scroll",()=>{const t=$("boardTrack"),i=Math.round(t.scrollLeft/(t.clientWidth||1));if(i!==cur){dots(i);board(cur)}},{passive:true});
+$("refreshBoard").addEventListener("click",async()=>{loaded.clear();await upload();board(cur,true)});
+$("playButton").addEventListener("click",start);$("nickname").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("changeNickButton").addEventListener("click",chNick);
+let hc=0;$("ttl").addEventListener("click",()=>{if(++hc>=5){hc=0;toast("🛡️ Podejrzenia: "+Math.round(ac.pts)+" · "+(ac.why||"brak")+" · strajki: "+st.strikes.length)}});
+build();if(new Date().getMonth()===11){$("snow").classList.remove("hidden");$("hat").classList.remove("hidden")}
+const n0=localStorage.getItem(NICK);if(n0&&n0.trim().length>=4&&n0.trim().length<=18){load();draw();sync()}else{$("nickGate").classList.remove("hidden");$("nickname").focus({preventScroll:true})}
+setInterval(tick,1e3);setInterval(()=>{if(uid)upload()},2e4);
+})();
+</script></body></html>
